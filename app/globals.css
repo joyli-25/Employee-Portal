@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 26 15 15; /* reddish-black */
+    --foreground: 84 95 64; /* light-greenish-yellow */
+    --card: 30 20 20;
+    --card-foreground: 84 95 64;
+    --popover: 26 15 15;
+    --popover-foreground: 84 95 64;
+    --primary: 210 79 89; /* medium-blue */
+    --primary-foreground: 26 15 15;
+    --secondary: 42 31 31; /* hover-accent */
+    --secondary-foreground: 84 95 64;
+    --muted: 35 25 25;
+    --muted-foreground: 70 80 55;
+    --accent: 42 31 31;
+    --accent-foreground: 84 95 64;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 45 35 35;
+    --input: 45 35 35;
+    --ring: 210 79 89;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #1a0f0f;
+    color: #e8f5a3;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-medium-blue;
+    color: #4a90e2;
+  }
+}
+
+@layer components {
+  .hover-accent {
+    @apply hover:bg-hover-accent transition-colors duration-200;
+  }
+
+  .news-banner {
+    background: linear-gradient(90deg, #8b0000 0%, #1a0f0f 50%, #8b0000 100%);
+    animation: slide 20s linear infinite;
+  }
+
+  @keyframes slide {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .chat-bubble-user {
+    @apply bg-medium-blue text-reddish-black rounded-lg p-3 ml-auto max-w-xs;
+  }
+
+  .chat-bubble-bot {
+    @apply bg-secondary text-light-greenish-yellow rounded-lg p-3 mr-auto max-w-xs;
+  }
+}
